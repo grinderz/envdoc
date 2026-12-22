@@ -11,9 +11,12 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: Build
@@ -27,7 +30,7 @@ jobs:
           if git diff --quiet; then
             echo "examples are clean"
           else
-            echo "examples are dirty, rebuild it locally before commiting"
+            echo "examples are dirty, rebuild it locally before committing"
             git diff | cat
             exit 1
           fi
@@ -40,9 +43,12 @@ jobs:
           version: v2.4.0
   test-windows:
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: Build
